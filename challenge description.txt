@@ -1,0 +1,97 @@
+🥷 Akatsuki: The Fragmented Truth
+
+After the destruction of the Hidden Leaf Village, a specialized intelligence division led by Kakashi Hatake recovered a set of corrupted artifacts believed to be left behind by members of the Akatsuki.
+Each file appears incomplete on its own—but together, they form fragments of a final transmission.
+Investigators noted that these artifacts, crafted by Itachi Uchiha, were not merely hidden—but altered.
+Like a genjutsu, the truth exists… but only those who possess the right key can break the illusion.
+
+
+⚡ Pain (Nagato) — the self-proclaimed god. Leader of Akatsuki
+
+“The world shall know pain…”
+
+Guarded by the Six Paths, the truth is not seen….
+
+Pain believes not even weaving Summoning Justu hand seals can help because large chimera-like chameleon with a snake for a tail is a summon of Nagato who hides himself. 
+
+“Feel pain. Accept pain. Understand pain.”
+
+Konan is the pillar that will support Pain's bridge of peace!"
+
+
+
+🌑 Zetsu — the silent observer, watching from the shadows.
+
+“Not everything you see… is meant to be trusted.”
+“One half reveals… the other conceals.”
+
+Look closer. Sometimes the answer is already in front of you—just not in the way you expect.
+
+
+
+🌊 Kisame Hoshigaki — the monster of the hidden mist, wielder of Samehada, don't underestimate him, he is tailless tailed beast 💪🦈
+
+“Suiton: Dai Bakusui Shōha.”
+(Water Style: Great Exploding Water Colliding Wave)
+
+A flood of data conceals what lies beneath—only those who dive deep will uncover it.
+“The deeper you go… the harder it becomes to breathe.”
+
+
+
+🩸 Hidan — The Ritual
+
+“Pain must be repeated. Ritualized. Eternal.”
+
+The final layer does not hide new information. It demands completion.
+
+“The ritual is incomplete… until every piece is offered.”
+
+“The truth is not stored as words… but as a fingerprint of them.”
+
+
+
+🔥 Itachi Uchiha — master of illusion, deception, and fire.
+
+A whisper echoes through the data:
+“Don’t forget… you are already under my genjutsu.”
+
+Analysts believe that access to Itachi’s layer is protected by a key derived from one of his Mangekyō Sharingan techniques.
+
+“"Sono Sharingan, omae wa doko made mieteiru?”
+
+🔥 Katon: Gōkakyū no Jutsu
+(Grand Fireball Technique)
+
+
+
+💰 Kakuzu — the collector of hearts, bound by threads of greed.
+
+“Nothing has value unless it is complete.”
+
+He does not deal in fragments—only in what can be reconstructed.
+
+“Break it apart, and it is worthless. Rebuild it… and it becomes power.”
+
+
+
+🎯 S-Rank Mission Brief
+
+As a shinobi of Honeywell, your S-rank mission—should you choose to accept—is to assist "Copy-Ninja Kakashi of Sharingan" in uncovering the truth behind this fragmented transmission.
+
+Recover the hidden layers, Reconstruct the Akatsuki transmission, Uncover the final code.
+
+The answer lies within…if you can break free from the illusion. “Some layers require tools… others require knowledge.”
+
+
+flag format:- 
+ctf{sha1_of_{final flag found}}
+(All lowercase)
+
+“Some truths are hidden in silence… others in what you choose to ignore.”
+
+***This Jutsu of Kakashi might help you here***
+
+Summoning: Earth Release: Tracking Fang Technique
+Kuchiyose no Jutsu eight ninja hounds (Ninken) || 
+Hand signs == (亥, I) > (戌, Inu) > (酉, Tori) > (申, Saru) > (未, Hitsuji)

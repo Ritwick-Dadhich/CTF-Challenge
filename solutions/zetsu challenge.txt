@@ -1,0 +1,28 @@
+black zetsu part
+
+it is just used for bait. we are hiding one line here in image to bait participants
+and will hide one clue.txt here to again bait them. 
+
+convert -size 800x150 -gravity center -background black -fill white \
+label:"YOU ARE CLOSE BUT THIS IS NOT THE TRUTH" text.png
+
+cat clue.txt                                                         
+Wait, you actually thought the flag would be here? Keep digging, ninja.
+
+convert text.png -resize 1280x720 text_resized.png
+
+convert text_resized.png -evaluate multiply 0.3 faint_text.png      
+
+convert zetsu.jpg faint_text.png -compose blend -define compose:args=5x95 -composite blackzetsu.jpg 
+
+steghide embed -ef clue.txt -cf blackzetsu.jpg  
+Enter passphrase: 
+Re-Enter passphrase: 
+embedding "clue.txt" in "blackzetsu.jpg"... done
+
+
+steghide extract -sf blackzetsu.jpg
+Enter passphrase: 
+wrote extracted data to "clue.txt".
+
+

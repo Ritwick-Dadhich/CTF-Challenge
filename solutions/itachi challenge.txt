@@ -1,0 +1,195 @@
+step by step problem creation and solution
+
+itachi part. 
+
+create hint.txt which will lead to kisame image. 
+
+cat hint.txt 
+Truth is hidden in the depths.
+The sharks guards the path.
+Seek the source of sharks, then seek the depths with ""sharksfeed""
+
+
+base64 encode that in hint.b64 format.
+
+base64 hint.txt > hint.b64
+
+create osint.txt which will have hint to key use for XOR operation.
+
+echo -e "space-time itself hides the truth… 
+only the right key can break the illusion
+
+What you see is not what was originally written.
+
+--- BEGIN sharks DATA ---" > osint.txt 
+
+
+write a python script to XOR the hint.b64 and save in xor.bin format
+
+
+XOR encoding script
+
+key = b"kamui"
+data = open("hint.b64","rb").read()
+enc = bytes([data[i] ^ key[i % len(key)] for i in range(len(data))])
+open("xor.bin","wb").write(enc)
+
+
+This is the most important part.
+
+What it does:
+a) Reads input
+hint.b64 → base64-looking file (probably encoded data)
+b) Applies XOR encryption
+data[i] ^ key[i % len(key)]
+Each byte of data is XORed with a repeating key "kamui"
+% len(key) → repeats the key cyclically
+
+Example:
+
+data:  A   B   C   D   E
+key:   k   a   m   u   i   k   a ...
+
+This produces scrambled binary (xor.bin)
+
+c) Writes output
+Saves result as xor.bin
+
+
+
+cat osint.txt xor.bin > payload.bin
+
+cat reads files and prints them.
+Here, it reads:
+osint.txt (likely readable text)
+xor.bin (binary data produced later)
+> redirects the combined output into a new file: payload.bin
+
+Result:
+payload.bin = osint.txt + xor.bin (literally appended one after the other)
+
+
+
+Inspecting the binary
+
+xxd payload.bin | head
+
+xxd converts binary into hex + ASCII view
+head shows only the first few lines
+
+From your output:
+
+7370 6163 652d 7469 6d65 ...
+space-time itself hides the truth…
+
+Meaning:
+
+The beginning of payload.bin is plain readable text (from osint.txt)
+Later (after --- BEGIN UNKNOWN DATA ---) comes the binary/XOR data
+
+
+
+Hiding data inside an image (Steganography)
+
+steghide embed -cf itachi.jpg -ef payload.bin -sf itachi_uchiha.jpg -p tsukuyomi
+
+Breakdown:
+
+steghide embed → hide data inside a file
+-cf itachi.jpg → cover file (original image)
+-ef payload.bin → file to embed (your combined payload)
+-sf itachi_uchiha.jpg → output image (stego image)
+-p tsukuyomi → password used to encrypt/embed
+
+Result:
+
+itachi_uchiha.jpg looks like a normal image
+But secretly contains payload.bin
+
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~Solution:-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+
+
+steghide extract -sf itachi_uchiha.jpg
+Enter passphrase: 
+wrote extracted data to "payload.bin".
+
+password hint is in description of challenge. 
+
+
+strings payload.bin  
+                 
+space-time itself hides the truth
+only the right key can break the illusion
+What you see is not what was originally written.
+--- BEGIN UNKNOWN DATA ---
+=)'D
+7-+[
+<!)             2
+
+
+user need to osint here and get the key kamui to decrypt the hint
+
+
+awk '/BEGIN sharks DATA/{found=1; next} found' payload.bin > extracted.bin
+
+Extracting the hidden binary section
+What this does:
+awk processes the file line by line
+/BEGIN UNKNOWN DATA/ → looks for that marker line
+When it finds it:
+found=1 → turns on a flag
+next → skips that marker line itself
+found → once true, prints everything after that line
+
+Result:
+
+Everything after --- BEGIN UNKNOWN DATA --- is extracted
+Saved into extracted.bin
+
+
+XOR decryption script
+key = b"kamui"
+data = open("extracted.bin", "rb").read()
+
+dec = bytes([data[i] ^ key[i % len(key)] for i in range(len(data))])
+
+print(dec)
+
+This is basically the inverse of the earlier XOR step.
+
+Important concept: XOR is symmetric
+
+XOR has a special property:
+
+A⊕B⊕B=A
+
+Meaning:
+
+Encrypt with key → XOR
+Decrypt with same key → XOR again
+
+So:
+
+xor.bin = original ⊕ key
+decoded = xor.bin ⊕ key → original recovered
+Step-by-step
+1. Read encrypted data
+data = open("extracted.bin", "rb").read()
+2. Apply XOR with repeating key
+data[i] ^ key[i % len(key)]
+Same logic as before
+Cycles through "kamui"
+3. Reconstruct original bytes
+bytes([...])
+4. Print result
+print(dec)
+
+This outputs the original content of hint.b64
+
+
+python3 xor.py
+
+echo "output" | base64 -d
+
+it will give content of hint.txt and user will go to kisame image. 

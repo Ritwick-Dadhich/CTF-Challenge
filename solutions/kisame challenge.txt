@@ -1,0 +1,43 @@
+kisame challenge
+
+zip pain image and pain audio file into password protected zip. password = shark (either crack it or guess it using itachi challenge)
+
+zetsu is hidden along with zip file inside kisame image.
+
+how to solve ??
+
+binwalk kisame_Hoshigaki.jpg 
+
+DECIMAL       HEXADECIMAL     DESCRIPTION
+--------------------------------------------------------------------------------
+0             0x0             JPEG image data, JFIF standard 1.01
+895874        0xDAB82         JPEG image data, JFIF standard 1.01
+945991        0xE6F47         Zip archive data, encrypted at least v2.0 to extract, compressed size: 1682774, uncomp
+2628856       0x281CF8        Zip archive data, encrypted at least v2.0 to extract, compressed size: 3553826, uncomp
+6182931       0x5E5813        End of Zip archive, footer length: 22
+
+
+binwalk -e kisame_Hoshigaki.jpg 
+
+DECIMAL       HEXADECIMAL     DESCRIPTION
+--------------------------------------------------------------------------------
+945991        0xE6F47         Zip archive data, encrypted at least v2.0 to extract, compressed size: 1682774, uncomp
+2628856       0x281CF8        Zip archive data, encrypted at least v2.0 to extract, compressed size: 3553826, uncomp
+
+
+dd if=kisame_Hoshigaki.jpg of=blackzetsu.jpg bs=1 skip=895909 count=$((946026-895909)) 
+50117+0 records in
+50117+0 records out
+50117 bytes (50 kB, 49 KiB) copied, 0.920305 s, 54.5 kB/s
+
+can use dd command to extract zip also. 
+
+dd if=kisame_Hoshigaki.jpg of=Nagato.zip bs=1 skip=945991
+5236962+0 records in
+5236962+0 records out
+5236962 bytes (5.2 MB, 5.0 MiB) copied, 95.3077 s, 54.9 kB/s
+
+fcrackzip -u -D -p /usr/share/wordlists/rockyou.txt Nagato.zip
+
+
+then solve as per zetsu and pain challenges respectively. 

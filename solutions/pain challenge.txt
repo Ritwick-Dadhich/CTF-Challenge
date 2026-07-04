@@ -1,0 +1,171 @@
+🔐 STEP 1 — Create the flag
+
+echo "flag{amaterasu_samehada_rinnegan}" > flag.txt
+
+🧠 Meaning
+This is your original secret
+Everything else hides this
+
+
+
+
+🔐 STEP 2 — Encrypt the flag (AES)
+
+openssl enc -aes-256-cbc -salt -pbkdf2 -in flag.txt -out flag.enc -k shinratensei
+
+🧠 What happens
+Component	Meaning
+AES-256-CBC	strong symmetric encryption
+-salt	randomizes output
+-pbkdf2	derives key securely
+shinratensei	password (from audio clue)
+
+👉 Output: flag.enc (binary encrypted data)
+
+
+
+
+🔐 STEP 3 — Convert to base64
+base64 -w 0 flag.enc > payload.txt
+🧠 Why
+Binary → text format
+easier to embed in PDF
+
+👉 Output example:
+
+U2FsdGVkX1/dDfLZEp+l16vFxw7OOqnDau2SuqBC+jDer0YlqxT+kEQRCUMWeMxB0X1NyjRBWunERFEKUvb/zA==
+
+
+
+
+📑 STEP 4 — Create hidden PDF content
+
+nano content.md
+
+Paste:
+
+# Akatsuki Transmission
+
+The truth lies beneath.
+
+\textcolor{white}{\tiny U2FsdGVkX1...YOUR_PAYLOAD}
+
+🧠 What this does
+Trick	Effect
+\tiny	extremely small text
+\textcolor{white}	invisible
+payload	still extractable
+
+
+📑 STEP 5 — Convert to PDF
+pandoc content.md -o base.pdf --pdf-engine=xelatex
+
+
+
+🔎 STEP 6 — Verify
+pdftotext base.pdf -
+
+👉 You should see:
+
+Akatsuki Transmission
+The truth lies beneath.
+U2FsdGVkX1/dDfLZEp+l16vFxw7OOqnDau2SuqBC+jDer0YlqxT+kEQRCUMWeMxB0X1NyjRBWunERFEKUvb/zA==
+
+✔ hidden but extractable
+
+
+
+🖼️ STEP 7 — Add image layer
+convert kakuzu.jpg kakuzu.pdf
+
+pdfunite base.pdf kakuzu.pdf beast.pdf
+
+🧠 Result
+Page	Content
+1	hidden payload
+2	image
+
+
+
+🖼️ STEP 8 — Embed PDF into image
+cat pain.jpg beast.pdf > pain_akatsuki.jpg
+
+🧠 What happens
+JPEG remains valid ✔
+PDF appended at end ✔
+tools can detect it ✔
+
+
+🔎 Verify
+binwalk pain_akatsuki.jpg
+
+👉 Should show:
+
+PDF document
+
+
+
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+(kali㉿kali)-[~/Desktop/ctf/pain/solution]
+└─$ file pain_akatsuki.jpg
+pain_akatsuki.jpg: JPEG image data, baseline, precision 8, 2000x1700, components 3
+                                                                                                                    
+┌──(kali㉿kali)-[~/Desktop/ctf/pain/solution]
+└─$ ls -lh pain_akatsuki.jpg
+-rw-rw-r-- 1 kali kali 1.7M Apr 26 05:23 pain_akatsuki.jpg
+                                                              
+
+
+
+🖼️ STEP 5 — Analyze image
+binwalk pain_akatsuki.jpg
+
+👉 finds PDF
+
+📦 STEP 6 — Extract PDF
+dd if=pain_akatsuki.jpg of=beast.pdf bs=1 skip=1353533 )1353533(
+
+
+📑 STEP 7 — Extract text
+pdftotext beast.pdf -
+
+pdftotext beast.pdf out.txt
+cat out.txt
+Akatsuki Transmission
+The truth lies beneath.
+U2FsdGVkX1/dDfLZEp+l16vFxw7OOqnDau2SuqBC+jDer0YlqxT+kEQRCUMWeMxB0X1NyjRBWunERFEKUvb/zA==
+
+1
+
+👉 gets:
+
+U2FsdGVkX1/dDfLZEp+l16vFxw7OOqnDau2SuqBC+jDer0YlqxT+kEQRCUMWeMxB0X1NyjRBWunERFEKUvb/zA==
+
+nano payload.txt
+U2FsdGVkX1/dDfLZEp+l16vFxw7OOqnDau2SuqBC+jDer0YlqxT+kEQRCUMWeMxB0X1NyjRBWunERFEKUvb/zA==
+
+
+🔐 STEP 8 — Decode base64
+base64 -d payload.txt > encrypted.bin
+
+
+
+🔓 STEP 9 — Decrypt
+openssl enc -d -aes-256-cbc -pbkdf2 -in encrypted.bin -k shinratensei
+
+🎯 OUTPUT
+flag{amaterasu_samehada_rinnegan}
+
+
+
+🩸 STEP 10 — Final transformation 
+echo -n "amaterasu_samehada_rinnegan" | sha1sum
+
+bed5a94ae0f30b22d90121cec0dee4d4f5202e45
+
+🏁 FINAL FLAG
+ctf{<sha1_hash>}
+
+ctf{bed5a94ae0f30b22d90121cec0dee4d4f5202e45}

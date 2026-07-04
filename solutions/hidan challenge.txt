@@ -1,0 +1,152 @@
+Listen Listen Listen !!! My attacks are the slowest in Akatsuki and the least skilled, so I just can't hit anything. Listen Listen Listen !!
+
+hidan.jpg file is served in a python code to encode LSB and generate hidan_akatsuki.png
+
+LSB Logic:- reverse, rot13, vigenere cipher
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+from PIL import Image
+
+MSG = """Listen Listen Listen !!! My attacks are the slowest in Akatsuki and the least skilled, so I just can't hit anything. Listen Listen Listen !!"""
+
+KEY = "akatsuki"
+
+# --- helpers ---
+def to_bits(s):
+    return ''.join(format(ord(c), '08b') for c in s)
+
+def rot13(s):
+    res = ""
+    for c in s:
+        if 'a' <= c <= 'z':
+            res += chr((ord(c)-97+13)%26+97)
+        elif 'A' <= c <= 'Z':
+            res += chr((ord(c)-65+13)%26+65)
+        else:
+            res += c
+    return res
+
+def vigenere_encrypt(text, key):
+    result = ""
+    key_index = 0
+
+    for c in text:
+        if c.isalpha():
+            k = ord(key[key_index % len(key)].lower()) - ord('a')
+
+            if c.islower():
+                result += chr((ord(c)-97 + k) % 26 + 97)
+            else:
+                result += chr((ord(c)-65 + k) % 26 + 65)
+
+            key_index += 1
+        else:
+            result += c
+
+    return result
+
+
+def prepare_parts(msg):
+    words = msg.split()
+    n = len(words)//3
+
+    p1 = ' '.join(words[:n])[::-1]                      # reverse
+    p2 = rot13(' '.join(words[n:2*n]))                  # ROT13
+    p3 = vigenere_encrypt(' '.join(words[2*n:]), KEY)   # Vigenère
+
+    return p1+"###", p2+"###", p3+"###"
+
+
+def encode():
+    img = Image.open("hidan.jpg").convert("RGB")
+    pixels = list(img.getdata())
+
+    p1, p2, p3 = prepare_parts(MSG)
+
+    b1 = to_bits(p1)
+    b2 = to_bits(p2)
+    b3 = to_bits(p3)
+
+    if max(len(b1), len(b2), len(b3)) > len(pixels):
+        raise ValueError("Image too small")
+
+    new_pixels = []
+
+    for i, (r,g,b) in enumerate(pixels):
+
+        # 🔴 reverse
+        if i < len(b1):
+            r = (r & ~1) | int(b1[i])
+
+        # 🟢 ROT13
+        if i < len(b2):
+            g = (g & ~1) | int(b2[i])
+
+        # 🔵 Vigenère
+        if i < len(b3):
+            b = (b & ~1) | int(b3[i])
+
+        new_pixels.append((r,g,b))
+
+    img.putdata(new_pixels)
+    img.save("hidan_akatsuki.png")
+
+    print("✅ Done! Saved as hidan_akatsuki.png")
+
+
+if __name__ == "__main__":
+    encode()
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+python encode.py
+
+it will take hidan.jpg and give output as hidan_akatsuki.png with hint to ""listen the audio file""
+
+
+to solve 
+
+zsteg -a hidan_akatsuki.png 
+
+imagedata           .. file: 68K BCS executable
+b1,r,lsb,xy         .. text: "eht era skcatta yM !!! netsiL netsiL netsiL### "
+b1,g,lsb,xy         .. text: "fybjrfg va Nxngfhxv naq gur yrnfg fxvyyrq, fb###\\"
+b1,b,lsb,xy         .. text: "I tull wkv't rim shibhsnz. Dccbex Lbknov Lssmwh !!###"
+b2,r,msb,xy         .. file: zlib compressed data
+b2,b,msb,xy         .. text: "B`UYO|u|"
+
+we can see here r,g,b and decode them 
+
+b1,r,lsb,xy  → "eht era skcatta yM !!! netsiL netsiL netsiL###"
+b1,g,lsb,xy  → "fybjrfg va Nxngfhxv naq gur yrnfg fxvyyrq, fb###"
+b1,b,lsb,xy  → "I tull wkv't rim shibhsnz. Dccbex Lbknov Lssmwh !!###"
+
+1. eht era skcatta yM !!! netsiL netsiL netsiL
+
+Reverse →
+
+Listen Listen Listen !!! My attacks are the
+
+2. fybjrfg va Nxngfhxv naq gur yrnfg fxvyyrq, fb
+
+ROT13 →
+
+slowest in Akatsuki and the least skilled, so
+
+3. I tull wkv't rim shibhsnz. Dccbex Lbknov Lssmwh !!
+
+key = akatsuki (from code)
+
+Players are expected to guess it from:
+
+ROT13 output contains “Akatsuki”
+strong thematic hint
+
+I just can't hit anything. Listen Listen Listen !!
+
+
+this will hint players to listen to audio file. 
+
+
+Listen Listen Listen !!! My attacks are the slowest in Akatsuki and the least skilled, so I just can't hit anything. Listen Listen Listen !!
